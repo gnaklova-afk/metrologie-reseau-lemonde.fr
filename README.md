@@ -33,24 +33,26 @@ Le graphique empilé montre que, sur mobile, le **transfert** représente enviro
 
 ## Contenu du dépôt
 
-```
-.
-├── README.md
-├── rapport/             rapport complet (PDF)
-├── donnees_brutes/      sorties ping, mtr et curl, par réseau
-├── scripts/             met_to_csv.py
-├── donnees_csv/         ping_resume, ping_rtt, mtr_sauts, curl_requetes
-└── analyse/             classeur .xlsx et captures des graphiques
-```
+| Fichier | Description |
+|---|---|
+| `Rapport_MET_GNAMKOULAMBA_Sabankou_Valentin-2.pdf` | rapport complet du projet |
+| `ping_<réseau>_<créneau>.txt` | sorties brutes de `ping` (500 paquets) |
+| `mtr_<réseau>_<créneau>.txt` | sorties brutes de `mtr` (50 cycles) |
+| `curl_<réseau>_<créneau>.csv` | temps bruts des requêtes HTTPS |
+| `met_to_csv.py` | script Python qui convertit les mesures brutes en CSV |
+| `ping_resume.csv`, `ping_rtt.csv` | résumés et mesures de latence, prêts pour un tableur |
+| `curl_requetes_fr.ods(1)` | classeur LibreOffice avec les tableaux croisés dynamiques |
+
+
+Les noms des mesures suivent le schéma `outil_réseau_créneau` : réseau parmi `eduroam`, `4g` et `5g`, créneau parmi `00h`, `04h`, `08h`, `12h` et `16h`.
 
 ## Utiliser le script
 
 Python 3 suffit (aucune bibliothèque externe) :
 
 ```bash
-python3 scripts/met_to_csv.py donnees_brutes donnees_csv
+python3 met_to_csv.py <dossier_des_mesures> <dossier_de_sortie>
 ```
-
 ## Limites
 
 - Un seul passage par créneau et des mesures étalées sur trois jours : les comparaisons temporelles sont indicatives.
